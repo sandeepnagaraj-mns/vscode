@@ -113,6 +113,7 @@ export interface IFilesConfiguration extends PlatformIFilesConfiguration, IWorkb
 			patterns: { [parent: string]: string };
 		};
 		autoOpenDroppedFile: boolean;
+		horizontalScrolling: boolean;
 	};
 	editor: IEditorOptions;
 }

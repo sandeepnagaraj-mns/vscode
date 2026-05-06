@@ -48,6 +48,16 @@
 	flex: 1;
 }
 
+.monaco-list.horizontal-scrolling .monaco-icon-label {
+	overflow: visible;
+}
+
+.monaco-list.horizontal-scrolling .monaco-icon-label > .monaco-icon-label-container {
+	overflow: visible;
+	text-overflow: clip;
+	white-space: nowrap;
+}
+
 .monaco-icon-label > .monaco-icon-label-container > .monaco-icon-name-container > .label-name {
 	color: inherit;
 	white-space: pre; /* enable to show labels that include multiple whitespaces */

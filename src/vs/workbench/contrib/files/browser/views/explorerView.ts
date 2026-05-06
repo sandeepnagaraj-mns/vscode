@@ -459,11 +459,14 @@ export class ExplorerView extends ViewPane implements IExplorerView {
 			return configValue;
 		};
 
+		const isHorizontalScrollingEnabled = () => this.configurationService.getValue<boolean>('explorer.horizontalScrolling');
+
 		const getFileNestingSettings = (item?: ExplorerItem) => this.configurationService.getValue<IFilesConfiguration>({ resource: item?.root.resource }).explorer.fileNesting;
 
 		this.tree = this.instantiationService.createInstance(WorkbenchCompressibleAsyncDataTree<ExplorerItem | ExplorerItem[], ExplorerItem, FuzzyScore>, 'FileExplorer', container, new ExplorerDelegate(), new ExplorerCompressionDelegate(), [this.renderer],
 			this.instantiationService.createInstance(ExplorerDataSource, this.filter, this.findProvider), {
 			compressionEnabled: isCompressionEnabled(),
+			horizontalScrolling: isHorizontalScrollingEnabled(),
 			accessibilityProvider: this.renderer,
 			identityProvider,
 			keyboardNavigationLabelProvider: {
@@ -519,6 +522,9 @@ export class ExplorerView extends ViewPane implements IExplorerView {
 		// Bind configuration
 		const onDidChangeCompressionConfiguration = Event.filter(this.configurationService.onDidChangeConfiguration, e => e.affectsConfiguration('explorer.compactFolders'));
 		this._register(onDidChangeCompressionConfiguration(_ => this.tree.updateOptions({ compressionEnabled: isCompressionEnabled() })));
+
+		const onDidChangeHorizontalScrollingConfiguration = Event.filter(this.configurationService.onDidChangeConfiguration, e => e.affectsConfiguration('explorer.horizontalScrolling'));
+		this._register(onDidChangeHorizontalScrollingConfiguration(_ => this.tree.updateOptions({ horizontalScrolling: isHorizontalScrollingEnabled() })));
 
 		// Update compression when screen reader mode changes
 		this._register(this.accessibilityService.onDidChangeScreenReaderOptimized(() => {

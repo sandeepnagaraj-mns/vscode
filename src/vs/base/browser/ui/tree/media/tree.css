@@ -59,6 +59,10 @@
 	overflow: hidden;
 }
 
+.monaco-list.horizontal-scrolling .monaco-tl-contents {
+	overflow: visible;
+}
+
 .monaco-tl-twistie::before {
 	border-radius: 20px;
 }

@@ -579,6 +579,11 @@ configurationRegistry.registerConfiguration({
 			'description': nls.localize('compressSingleChildFolders', "Controls whether the Explorer should render folders in a compact form. In such a form, single child folders will be compressed in a combined tree element. Useful for Java package structures, for example."),
 			'default': true
 		},
+		'explorer.horizontalScrolling': {
+			'type': 'boolean',
+			'description': nls.localize('explorerHorizontalScrolling', "Controls whether the Explorer tree supports horizontal scrolling."),
+			'default': false
+		},
 		'explorer.copyRelativePathSeparator': {
 			'type': 'string',
 			'enum': [
